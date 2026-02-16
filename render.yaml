@@ -1,0 +1,9 @@
+services:
+  - type: worker
+    name: random-number-notifier
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python send_notification.py"
+    envVars:
+      - key: NTFY_TOPIC
+        value: "topic-stockapp-999"
